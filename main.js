@@ -1,22 +1,22 @@
 // Modules to control application life and create native browser window
-const { app, BrowserWindow } = require('electron')
+const { app, BrowserWindow, ipcMain } = require('electron')
 const path = require('node:path')
 
-function createWindow () {
+let mainWindow;
+
+function createWindow(file = 'index.html') {
   // Create the browser window.
-  const mainWindow = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
+      nodeIntegration: true,
+      contextIsolation: false
     }
   })
 
   // and load the index.html of the app.
-  mainWindow.loadFile('index.html')
-
-  // Open the DevTools.
-  // mainWindow.webContents.openDevTools()
+  mainWindow.loadFile(file)
 }
 
 // This method will be called when Electron has finished
@@ -24,6 +24,12 @@ function createWindow () {
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
   createWindow()
+
+  ipcMain.on('navegar', (event, destino) => {
+    if (mainWindow) {
+      mainWindow.loadFile(destino);
+    }
+  });
 
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the

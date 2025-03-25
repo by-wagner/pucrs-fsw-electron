@@ -1,18 +1,12 @@
-/**
- * The preload script runs before `index.html` is loaded
- * in the renderer. It has access to web APIs as well as
- * Electron's renderer process modules and some polyfilled
- * Node.js functions.
- *
- * https://www.electronjs.org/docs/latest/tutorial/sandbox
- */
-window.addEventListener('DOMContentLoaded', () => {
-  const replaceText = (selector, text) => {
-    const element = document.getElementById(selector)
-    if (element) element.innerText = text
-  }
+// const { contextBridge, ipcRenderer } = require('electron');
+// const fs = require('fs');
+// const path = require('path');
 
-  for (const type of ['chrome', 'node', 'electron']) {
-    replaceText(`${type}-version`, process.versions[type])
-  }
-})
+// contextBridge.exposeInMainWorld('api', {
+//   navegar: (destino) => ipcRenderer.send('navegar', destino),
+
+//   salvar: (nomeArquivo, conteudo) => {
+//     const caminho = path.join(__dirname, nomeArquivo);
+//     fs.writeFileSync(caminho, JSON.stringify(conteudo, null, 2));
+//   }
+// });
